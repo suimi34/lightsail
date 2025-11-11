@@ -1,6 +1,7 @@
 import * as cdk from "aws-cdk-lib";
 import { Construct } from "constructs";
 import * as lightsail from "aws-cdk-lib/aws-lightsail";
+import * as lambda from "aws-cdk-lib/aws-lambda";
 
 export class LightsailStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
@@ -44,6 +45,25 @@ export class LightsailStack extends cdk.Stack {
     new cdk.CfnOutput(this, "AvailabilityZone", {
       value: instance.availabilityZone || "N/A",
       description: "Instance availability zone",
+    });
+
+    // Create a simple Lambda function
+    const simpleLambda = new lambda.Function(this, "SimpleLambda", {
+      runtime: lambda.Runtime.NODEJS_20_X,
+      handler: "index.handler",
+      code: lambda.Code.fromAsset("lambda"),
+      description: "A simple Lambda function",
+    });
+
+    // Output Lambda function information
+    new cdk.CfnOutput(this, "LambdaFunctionName", {
+      value: simpleLambda.functionName,
+      description: "Lambda function name",
+    });
+
+    new cdk.CfnOutput(this, "LambdaFunctionArn", {
+      value: simpleLambda.functionArn,
+      description: "Lambda function ARN",
     });
   }
 }
