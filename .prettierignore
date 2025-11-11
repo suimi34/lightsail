@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output
+*.d.ts
+*.js
+cdk.out/
+
+# CDK specific
+.cdk.staging/
+
+# Other
+package-lock.json
+*.log
