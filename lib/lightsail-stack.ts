@@ -2,10 +2,14 @@ import * as cdk from "aws-cdk-lib";
 import { Construct } from "constructs";
 import * as lightsail from "aws-cdk-lib/aws-lightsail";
 import * as lambda from "aws-cdk-lib/aws-lambda";
+import { CustomResourceConfig } from "aws-cdk-lib/custom-resources";
 
 export class LightsailStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
+
+    // Set default runtime for Lambda functions that CDK automatically creates
+    CustomResourceConfig.of(this).addLambdaRuntime(lambda.Runtime.NODEJS_20_X);
 
     // Create a Lightsail instance with minimum configuration
     // This uses the smallest available bundle (nano_3_0)
@@ -49,7 +53,7 @@ export class LightsailStack extends cdk.Stack {
 
     // Create a simple Lambda function
     const simpleLambda = new lambda.Function(this, "SimpleLambda", {
-      runtime: lambda.Runtime.NODEJS_20_X,
+      runtime: lambda.Runtime.NODEJS_18_X,
       handler: "index.handler",
       code: lambda.Code.fromAsset("lambda"),
       description: "A simple Lambda function",
